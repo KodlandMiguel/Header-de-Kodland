@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Koodland</title>
+  <style>
+    :root{
+      --accent:#d1fd97; 
+      --dark:#0f1724;
+      --muted:#6b7280;
+      --bg:#ffffff;
+    }
+    *{box-sizing:border-box}
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body{
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--dark);
+      background-image: url("kodland.jpg"); 
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+  
+    .site-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 20px;
+      border-bottom:1px solid #e0e0e0;
+      background:rgba(255, 255, 255, 0.8); 
+      backdrop-filter: blur(5px);
+    }
+
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .brand .title{font-size:1.05rem;font-weight:600;color:var(--accent)}
+
+    .nav{display:flex;gap:18px;align-items:center;margin-left:18px}
+    .nav a{color:var(--dark);text-decoration:none;padding:6px 8px;border-radius:6px;font-weight:500}
+    .nav a:hover{background:#f1f5f9}
+
+    .center{flex:1;display:flex;justify-content:center}
+    .search{max-width:640px;width:100%;display:flex;align-items:center;background:#f8fafc;border:1px solid #e0e0e0;padding:6px 10px;border-radius:10px}
+    .search input{flex:1;border:0;background:transparent;padding:8px 10px;font-size:0.95rem;outline:none}
+    .search button{border:0;background:transparent;padding:6px 8px;cursor:pointer}
+
+    .actions{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-weight:600}
+    .btn-outline{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+    .btn-primary{background:var(--accent);color:white}
+
+    .mobile-toggle{display:none;border:0;background:transparent;font-size:1.1rem}
+    @media(max-width:880px){
+      .nav{display:none}
+      .center{display:none}
+      .mobile-toggle{display:block}
+    }
+
+    .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,36,0.6);display:none;align-items:flex-start;padding:60px 16px}
+    .mobile-menu .panel{background:white;width:100%;max-width:420px;border-radius:12px;padding:18px}
+    .mobile-menu .panel a{display:block;padding:10px 4px;border-radius:8px;color:var(--dark);text-decoration:none}
+    .mobile-menu .panel a + a{margin-top:6px}
+    .mobile-menu.show{display:flex}
+
+    .muted{color:var(--muted);font-size:0.9rem}
+
+  
+    .course-card {
+      max-width: 900px;
+      background: white;
+      border-radius: 15px;
+      display: flex;
+      padding: 30px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      margin: 50px auto;
+    }
+    .card-left {
+      flex: 1;
+    }
+    .card-left h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .card-left p {
+      color: #555;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .tags span {
+      background: #f2f4f8;
+      color: #333;
+      padding: 5px 12px;
+      border-radius: 15px;
+      font-size: 14px;
+      margin-right: 8px;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+    .card-right {
+      width: 280px;
+      padding-left: 20px;
+      border-left: 1px solid #ddd;
+    }
+    .info {
+      margin-bottom: 20px;
+    }
+    .info strong {
+      display: block;
+      font-size: 14px;
+      color: #666;
+    }
+    .info span {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .btn-course {
+      display: inline-block;
+      background: #4a90ff;
+      color: white;
+      padding: 10px 20px;
+      text-align: center;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn-course:hover {
+      background: #3a78d7;
+    }
+  </style>
+</head>
+<body>
+
+
+  <header class="site-header">
+    <div style="display:flex;align-items:center">
+      <button class="mobile-toggle" aria-label="Abrir menú" id="mobileToggle">☰</button>
+      <div class="brand">
+        <div class="logo">K</div>
+        <div>
+          <div class="title">Koodland</div>
+          <div class="muted">Aprende programación y crea</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#">Inicio</a>
+        <a href="#">Cursos</a>
+        <a href="#">Proyectos</a>
+        <a href="#">Blog</a>
+        <a href="#">Contacto</a>
+      </nav>
+    </div>
+    <div class="center">
+      <form class="search" role="search" onsubmit="event.preventDefault();alert('Buscar: '+this.query.value)">
+        <input name="query" placeholder="Buscar en Kodland..." aria-label="Buscar" />
+        <button type="submit">🔎</button>
+      </form>
+    </div>
+    <div class="actions">
+      <button class="btn btn-outline">Iniciar sesión</button>
+      <button class="btn btn-primary">Comenzar</button>
+    </div>
+  </header>
+
+
+  <div class="course-card">
+    <div class="card-left">
+      <h1>Diseño web:<br>Desarrollo de sitios web</h1>
+      <p>Aprende desde cero a crear páginas web profesionales utilizando 
+      <strong>HTML</strong> y <strong>CSS</strong>. En este curso 
+      aprenderás a estructurar, diseñar y publicar un sitio web completo 
+      paso a paso.</p>
+      <p>Conocerás cómo organizar tu proyecto, integrar imágenes, tipografías, 
+      estilos visuales y herramientas para mejorar la productividad.</p>
+      <div class="tags">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>Desarrollo de sitios web</span>
+        <span>Programación</span>
+        <span>UI/UX</span>
+      </div>
+    </div>
+    <div class="card-right">
+      <div class="info">
+        <strong>EDAD</strong>
+        <span>13+</span>
+      </div>
+      <div class="info">
+        <strong>REQUIERE</strong>
+        <span style="color:#4a90ff;">Usuario de PC</span>
+      </div>
+      <div class="info">
+        <strong>NIVEL</strong>
+        <span>Principiante</span>
+      </div>
+      <div class="info">
+        <strong>DURACIÓN</strong>
+        <span>32 clases</span>
+      </div>
+      <a href="#" class="btn-course">Registrate para una clase de prueba</a>
+    </div>
+  </div>
+
+
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong>Menú</strong>
+        <button onclick="toggleMobileMenu()" aria-label="Cerrar">✕</button>
+      </div>
+      <a href="#">Inicio</a>
+      <a href="#">Cursos</a>
+      <a href="#">Proyectos</a>
+      <a href="#">Blog</a>
+      <a href="#">Contacto</a>
+      <hr style="margin:12px 0;opacity:0.06" />
+      <a href="#">Iniciar sesión</a>
+      <a href="#" style="font-weight:700;color:var(--accent)">Comenzar</a>
+    </div>
+  </div>
+
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle')
+    const mobileMenu = document.getElementById('mobileMenu')
+    function toggleMobileMenu(){
+      const open = mobileMenu.classList.toggle('show')
+      mobileMenu.setAttribute('aria-hidden', !open)
+    }
+    mobileToggle.addEventListener('click', toggleMobileMenu)
+    mobileMenu.addEventListener('click', (e)=>{ if(e.target === mobileMenu) toggleMobileMenu() })
+  </script>
+
+</body>
+</html>
